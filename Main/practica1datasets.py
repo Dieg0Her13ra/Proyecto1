@@ -9,12 +9,9 @@ Original file is located at
 
 #Desde la descarga de librerias hasta la verificación del dataframe
 #Descargando e importando las librerias necesarias
-!pip install pandas
-!pip install kagglehub
 import sqlite3 #MYSQL portable
 import pandas as pd #Leer el data frame, csv, etc.
 import kagglehub #Importa los datasets que se usaran
-from google.colab import userdata #Acceder a datos locales
 import os #Se utiliza para interactuar con el sistema operativo en el que se ejecuta la máquina virtual
 
 path = kagglehub.dataset_download("canozensoy/dinosaur-genera-dataset") #Definimos una variable que va almacenar el dataset de la URL y que se descarga mediante la funcion dataset download
@@ -30,7 +27,7 @@ df = pd.read_csv(csv_file)#Se utiliza pandas para crear un dataframe en base a l
 
 print("Path to dataset files:", path)
 # Crear/conectar base de datos local
-conn = sqlite3.connect('proyecto.db')#De no existir el archivo lo crea
+#conn = sqlite3.connect('proyecto.db')#De no existir el archivo lo crea
 
 # Explorar los datos del dataframe para ser si funciona
 print(f"\nDimensiones del dataset: {df.shape}")
